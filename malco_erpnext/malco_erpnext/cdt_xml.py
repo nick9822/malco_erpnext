@@ -1,4 +1,3 @@
-from __future__ import unicode_literals
 
 import frappe
 from lxml import etree
@@ -267,7 +266,6 @@ class CdtXML:
     def remove_duplicate_tags(self):
         projdoc = self.cur_doc
         # html_en = html2text.html2text(projdoc.xml_html)
-        # h = HTMLParser.HTMLParser()
         # xmld = h.unescape(html_en).encode('utf8')
         # root = etree.fromstring(xmld)
         # print(self.top_parent_tag)

@@ -1,6 +1,5 @@
 # ruff: noqa: UP009, UP032, UP025
 # -*- coding: utf-8 -*-
-from __future__ import unicode_literals
 import frappe
 from frappe import _
 import json
