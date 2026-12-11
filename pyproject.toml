@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malco_erpnext"
+dynamic = ["version"]
+description = "Malco ERPNext Extension"
+authors = [{ name = "GoElite", email = "contact@goelite.in" }]
+requires-python = ">=3.11"
+dependencies = [
+  "frappe",
+  "html2text",
+  "lxml",
+  "qrcode",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "malco_erpnext.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["."]

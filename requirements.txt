@@ -1,2 +1,4 @@
 frappe
 html2text
+lxml
+qrcode
