@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 from setuptools import setup, find_packages
-from pip.req import parse_requirements
 import re, ast
 
 # get version from __version__ variable in malco_erpnext/__init__.py
@@ -10,7 +9,8 @@ with open('malco_erpnext/__init__.py', 'rb') as f:
     version = str(ast.literal_eval(_version_re.search(
         f.read().decode('utf-8')).group(1)))
 
-requirements = parse_requirements("requirements.txt", session="")
+with open("requirements.txt", encoding="utf-8") as f:
+	install_requires = [line.strip() for line in f if line.strip() and not line.startswith("#")]
 
 setup(
 	name='malco_erpnext',
@@ -21,6 +21,5 @@ setup(
 	packages=find_packages(),
 	zip_safe=False,
 	include_package_data=True,
-	install_requires=[str(ir.req) for ir in requirements],
-	dependency_links=[str(ir._link) for ir in requirements if ir._link]
+	install_requires=install_requires,
 )

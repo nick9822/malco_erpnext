@@ -14,7 +14,7 @@ import dropbox, json, requests
 import html2text
 from time import sleep
 from lxml import etree
-import HTMLParser
+from html import unescape
 import shutil
 
 from frappe.modules import get_doc_path
@@ -28,7 +28,7 @@ from frappe.utils.file_manager import save_file, get_files_path
 from frappe.integrations.doctype.dropbox_settings.dropbox_settings import (
     get_dropbox_settings,
 )
-from cdt_xml import CdtXML
+from .cdt_xml import CdtXML
 from xml.etree import ElementTree
 from frappe.utils.file_manager import save_url
 import qrcode
@@ -131,8 +131,7 @@ def sign_invoice(doc, method):
 def remove_duplicate_tags_from_xml(project, xml_html):
     projdoc = frappe.get_doc("Project", project)
     html_en = html2text.html2text(xml_html)
-    h = HTMLParser.HTMLParser()
-    xmld = h.unescape(html_en).encode("utf8")
+    xmld = unescape(html_en).encode("utf8")
     root = etree.fromstring(xmld)
     for crew in root.xpath(".//GOOITEGDS"):
         i_index = crew.find("IteNumGDS7").text
@@ -163,7 +162,7 @@ def remove_duplicate_tags_from_xml(project, xml_html):
             if score == 0:
                 ccrew.getparent().remove(ccrew)
     op = etree.tostring(root, pretty_print=True)
-    return h.unescape(op)
+    return unescape(op.decode("utf-8"))
 
 
 @frappe.whitelist()

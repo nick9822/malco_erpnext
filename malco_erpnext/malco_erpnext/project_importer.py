@@ -11,7 +11,7 @@ import dropbox, json, requests
 import html2text
 from time import sleep
 from lxml import etree
-import HTMLParser
+from html import unescape
 import shutil
 
 from frappe.modules import get_doc_path
@@ -23,7 +23,7 @@ from frappe.desk.form.load import get_attachments
 from frappe.utils.file_manager import save_file, get_files_path
 
 from frappe.integrations.doctype.dropbox_settings.dropbox_settings import get_dropbox_settings
-from cdt_xml import CdtXML
+from .cdt_xml import CdtXML
 from xml.etree import ElementTree
 from frappe.utils.file_manager import save_url
 import qrcode

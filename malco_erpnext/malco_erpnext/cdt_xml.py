@@ -2,7 +2,7 @@ from __future__ import unicode_literals
 
 import frappe
 from lxml import etree
-import HTMLParser
+from html import unescape
 
 
 class CdtXML:
@@ -251,7 +251,7 @@ class CdtXML:
         cur_loop_item=None,
         cur_loop_idx=None,
     ):
-        formula = HTMLParser.HTMLParser().unescape(formula)
+        formula = unescape(formula)
         loc_dict = loc_globals.__dict__
         loc_dict["frappe"] = frappe
         loc_dict["loop_item"] = loop_item

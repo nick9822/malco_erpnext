@@ -2,7 +2,7 @@
 
 from __future__ import unicode_literals
 import frappe, pytz
-import urllib2
+from urllib import error, request
 import json
 
 SET_WEBHOOK_ENDPOINT = "https://chatapi.viber.com/pa/set_webhook"
@@ -22,20 +22,20 @@ def register_webhook():
         "auth_token": api_key,
     }
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
-    request = urllib2.Request(SET_WEBHOOK_ENDPOINT, json.dumps(data), headers)
+    req = request.Request(SET_WEBHOOK_ENDPOINT, json.dumps(data).encode("utf-8"), headers)
 
     try:
-        response = urllib2.urlopen(request)
+        response = request.urlopen(req)
         result = response.read()
 
         print(response.getcode())
         print(result)
 
-    except urllib2.HTTPError as e:
+    except error.HTTPError as e:
         print("HTTP Error:", e.code)
         print(e.read())
 
-    except urllib2.URLError as e:
+    except error.URLError as e:
         print("URL Error:", e.reason)
 
 
@@ -45,20 +45,20 @@ def account_info():
         "auth_token": api_key,
     }
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
-    request = urllib2.Request(ACCOUNT_INFO, json.dumps(data), headers)
+    req = request.Request(ACCOUNT_INFO, json.dumps(data).encode("utf-8"), headers)
 
     try:
-        response = urllib2.urlopen(request)
+        response = request.urlopen(req)
         result = response.read()
 
         print(response.getcode())
         print(result)
 
-    except urllib2.HTTPError as e:
+    except error.HTTPError as e:
         print("HTTP Error:", e.code)
         print(e.read())
 
-    except urllib2.URLError as e:
+    except error.URLError as e:
         print("URL Error:", e.reason)
 
 
@@ -94,10 +94,10 @@ def send_error_logs():
             "text": text,
         }
         headers = {"Content-Type": "application/json", "Accept": "application/json"}
-        request = urllib2.Request(MESSAGE_ENDPOINT, json.dumps(data), headers)
+        req = request.Request(MESSAGE_ENDPOINT, json.dumps(data).encode("utf-8"), headers)
 
         try:
-            response = urllib2.urlopen(request)
+            response = request.urlopen(req)
             result = response.read()
 
             print(response.getcode())
@@ -106,11 +106,11 @@ def send_error_logs():
             error_log.sent_to_channel = 1
             error_log.save()
 
-        except urllib2.HTTPError as e:
+        except error.HTTPError as e:
             print("HTTP Error:", e.code)
             print(e.read())
 
-        except urllib2.URLError as e:
+        except error.URLError as e:
             print("URL Error:", e.reason)
 
     frappe.db.commit()

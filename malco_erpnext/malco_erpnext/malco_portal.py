@@ -392,14 +392,14 @@ def get_projects(
         """.format(user=user, statuses=serialize_in_values(statuses))
 
     if customers:
-        if isinstance(customers, basestring):
+        if isinstance(customers, str):
             customers = [customers]
         query += " AND proj.customer IN ({customers})".format(
             customers=serialize_in_values(customers)
         )
 
     if house_masters:
-        if isinstance(house_masters, basestring):
+        if isinstance(house_masters, str):
             house_masters = [house_masters]
         query += " AND proj.house_master IN ({house_masters})".format(
             house_masters=serialize_in_values(house_masters)
@@ -478,14 +478,14 @@ def get_project_stats(user=None, customers=None, house_masters=None, statuses=No
         """.format(user=user, statuses=serialize_in_values(statuses))
 
     if customers:
-        if isinstance(customers, basestring):
+        if isinstance(customers, str):
             customers = [customers]
         query += " AND proj.customer IN ({customers})".format(
             customers=serialize_in_values(customers)
         )
 
     if house_masters:
-        if isinstance(house_masters, basestring):
+        if isinstance(house_masters, str):
             house_masters = [house_masters]
         query += " AND proj.house_master IN ({house_masters})".format(
             house_masters=serialize_in_values(house_masters)
@@ -566,14 +566,14 @@ def get_container_stats(user=None, customers=None, house_masters=None, statuses=
         """.format(user=user, statuses=serialize_in_values(statuses))
 
     if customers:
-        if isinstance(customers, basestring):
+        if isinstance(customers, str):
             customers = [customers]
         query += " AND proj.customer IN ({customers})".format(
             customers=serialize_in_values(customers)
         )
 
     if house_masters:
-        if isinstance(house_masters, basestring):
+        if isinstance(house_masters, str):
             house_masters = [house_masters]
         query += " AND proj.house_master IN ({house_masters})".format(
             house_masters=serialize_in_values(house_masters)
