@@ -114,6 +114,7 @@ scheduler_events = {
         "malco_erpnext.malco_erpnext.malco_erpnext.parse_icis_output_xml_files",
         "malco_erpnext.malco_erpnext.malco_erpnext.move_icis_files_to_projects",
         "malco_erpnext.malco_erpnext.malco_portal.project_activity_scheduler",
+        "malco_erpnext.malco_erpnext.viber_tasks.send_error_logs",
     ],
 }
 # scheduler_events = {

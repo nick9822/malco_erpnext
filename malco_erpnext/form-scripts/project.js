@@ -2337,6 +2337,11 @@ frappe.ui.form.on("Project", "create_invoice", function (frm, cdt, cdn) {
     var p = frm.doc;
     var namseries = "SINV-";
 
+    if (p.status != "Under Invoicing") {
+        frappe.throw("Project is not in a valid state to create an invoice");
+        return;
+    }
+
     cur_frm.set_df_property("invoicing_status", "hidden", 0);
 
     frappe.call({
