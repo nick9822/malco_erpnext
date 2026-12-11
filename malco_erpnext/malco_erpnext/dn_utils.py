@@ -4,7 +4,6 @@
 
 # ruff: noqa: UP032
 
-from __future__ import unicode_literals
 import frappe
 
 """
@@ -139,8 +138,8 @@ def create_file_to_sign(doc, method):
     #         + ";"
     #     )
 
-    with open("dns_for_komvos_sign/" + doc.name + ".txt", "w") as f:
-        f.write(strwr.encode("utf-8"))
+    with open("dns_for_komvos_sign/" + doc.name + ".txt", "w", encoding="utf-8") as f:
+        f.write(strwr)
 
     # frappe.db.set_value("Delivery Note", doc.name, "mydata_infile_created", 1)
     # frappe.db.commit()

@@ -1,20 +1,19 @@
 # -*- coding: utf-8 -*-
 
-from __future__ import absolute_import
 
 import frappe
 import os
 import json
 import time
 import threading
-import Queue
+import queue
 
 
 class DBProfiler(object):
 
     def __init__(self, log_file, queue_size=10000):
         self.log_file = log_file
-        self.queue = Queue.Queue(maxsize=queue_size)
+        self.queue = queue.Queue(maxsize=queue_size)
         self._stop = False
 
         self._thread = threading.Thread(
@@ -26,7 +25,7 @@ class DBProfiler(object):
     def log(self, data):
         try:
             self.queue.put_nowait(data)
-        except Queue.Full:
+        except queue.Full:
             # Profiling must never slow down the application.
             pass
 
@@ -49,7 +48,7 @@ class DBProfiler(object):
                         separators=(",", ":")
                     )
 
-                    with open(self.log_file, "a") as f:
+                    with open(self.log_file, "a", encoding="utf-8") as f:
                         f.write(line)
                         f.write("\n")
 
@@ -60,7 +59,7 @@ class DBProfiler(object):
                 finally:
                     self.queue.task_done()
 
-            except Queue.Empty:
+            except queue.Empty:
                 continue
 
     def stop(self):

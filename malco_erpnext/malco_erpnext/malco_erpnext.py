@@ -3,7 +3,6 @@
 # Copyright (c) 2017, GoElite and contributors
 # For license information, please see license.txt
 
-from __future__ import unicode_literals
 
 import frappe, os, copy, json, re
 from frappe import _
@@ -46,10 +45,10 @@ def upload_transaction_ts(doctype, docname, pf):
         "Dropbox Settings", None, "dropbox_access_token"
     )
     local_url = "{0}{1}.txt".format(local_io_path, docname)
-    f = open(local_url, "w+")
+    f = open(local_url, "w+", encoding="utf-8")
     html = frappe.get_print(doctype, docname, pf)
     html_en = html2text.html2text(html)
-    f.write(html_en.encode("utf-8").strip())
+    f.write(html_en.strip())
     f.close()
     dbx = dropbox.Dropbox(dropbox_settings["access_token"])
     conn = dbx.users_get_current_account()
@@ -96,7 +95,6 @@ def sign_invoice(doc, method):
 # def remove_duplicate_tags(project):
 #         projdoc = frappe.get_doc("Project", project)
 #         html_en = html2text.html2text(projdoc.xml_html)
-#         h = HTMLParser.HTMLParser()
 #         xmld = h.unescape(html_en).encode('utf8')
 #         root = etree.fromstring(xmld)
 #         for crew in root.xpath('.//GOOITEGDS'):
@@ -696,8 +694,8 @@ def create_file_to_sign_frm_json(doc, method, recreate=0):
     )
     strwr += str(fee) + ";" + str(vat) + ";" + str(total_other_exp) + ";"
 
-    with open("invoices_for_komvos_sign/" + doc.name + ".txt", "w") as f:
-        f.write(strwr.encode("utf-8"))
+    with open("invoices_for_komvos_sign/" + doc.name + ".txt", "w", encoding="utf-8") as f:
+        f.write(strwr)
 
     frappe.db.set_value("Sales Invoice", doc.name, "mydata_infile_created", 1)
     frappe.db.commit()
@@ -773,8 +771,8 @@ def create_file_to_sign(doc, method):
             + ";"
         )
 
-    with open("invoices_for_komvos_sign/" + doc.name + ".txt", "w") as f:
-        f.write(strwr.encode("utf-8"))
+    with open("invoices_for_komvos_sign/" + doc.name + ".txt", "w", encoding="utf-8") as f:
+        f.write(strwr)
 
     frappe.db.set_value("Sales Invoice", doc.name, "mydata_infile_created", 1)
     frappe.db.commit()
@@ -835,8 +833,8 @@ def create_cancellation_file_to_sign(doc, method):
         strwr += str(doc.mydata_official_mark_number) + ";"
         strwr += str(doc.mydata_evresis_id)
 
-        with open("invoices_for_komvos_sign/" + doc.name + "-C.txt", "w") as f:
-            f.write(strwr.encode("utf-8"))
+        with open("invoices_for_komvos_sign/" + doc.name + "-C.txt", "w", encoding="utf-8") as f:
+            f.write(strwr)
 
         frappe.msgprint("MyData Cancellation file is created")
 
@@ -927,7 +925,6 @@ def read_text_file(file_path):
 #         project = frappe.get_doc("Project", proj)
 #         if project.xml_html and project.xml_html != "":
 #                 html_en = html2text.html2text(project.xml_html)
-#                 h = HTMLParser.HTMLParser()
 #                 xmld = h.unescape(html_en).encode('utf8')
 #                 with open("xmls_for_komvos_processing/"+project.name+".xml", 'w') as f:
 #                         f.write(xmld)
@@ -1001,9 +998,8 @@ def create_xml_file_locally(projname, counter):
 
 def create_xml_file_for_komvos_obj(projname, xml_html):
     # html_en = html2text.html2text(xml_html)
-    # h = HTMLParser.HTMLParser()
     # xmld = h.unescape(html_en).encode('utf8')
-    with open("xmls_for_komvos_processing/" + projname + ".xml", "w") as f:
+    with open("xmls_for_komvos_processing/" + projname + ".xml", "w", encoding="utf-8") as f:
         f.write(xml_html)
     frappe.msgprint("XML file created for Komvos processing.")
 
@@ -1181,7 +1177,7 @@ def create_payment_xml_file(projname):
                 <payment>yes</payment>
         </paymentXml>
         """.format(mrn)
-    with open("payment_xmls/" + projname + "-" + str(mrn) + ".xml", "w") as f:
+    with open("payment_xmls/" + projname + "-" + str(mrn) + ".xml", "w", encoding="utf-8") as f:
         f.write(xml_str)
         frappe.db.set_value("Project", projname, "proceed_with_icisnet_payment", 1)
     frappe.db.commit()
