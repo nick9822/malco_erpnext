@@ -22,7 +22,7 @@ from frappe.utils import cint, strip_html, flt
 from frappe.utils.pdf import get_pdf
 from PyPDF2 import PdfFileWriter, PdfFileReader
 from frappe.desk.form.load import get_attachments
-from frappe.utils.file_manager import save_file, get_files_path
+from frappe.utils.file_manager import save_file, get_file
 
 from frappe.integrations.doctype.dropbox_settings.dropbox_settings import (
     get_dropbox_settings,
@@ -200,19 +200,8 @@ def download_multi_pdf(doctype, name, format=None):
     customer = frappe.get_value("Sales Invoice", name, "customer")
 
     for attach_item in get_attachments(doctype, name):
-        if attach_item.is_private == 1:
-            aname = (
-                os.path.abspath(frappe.local.site_path)
-                + "/private"
-                + attach_item.file_url
-            )
-        else:
-            aname = (
-                os.path.abspath(frappe.local.site_path)
-                + "/public"
-                + attach_item.file_url
-            )
-        append_pdf(PdfFileReader(file(aname, "rb")), output)
+        _fname, fcontent = get_file(attach_item.name)
+        append_pdf(PdfFileReader(io.BytesIO(fcontent)), output)
 
     frappe.local.response.filename = "{doctype}.pdf".format(
         doctype=doctype.replace(" ", "-").replace("/", "-")
@@ -226,7 +215,8 @@ def read_multi_pdf(output, doctype, name, customer):
     mfname = "MalCo_invoice_{0}_for_{1}.pdf".format(name, customer)
 
     fname = os.path.join("/tmp", "frappe-pdf-{0}.pdf".format(frappe.generate_hash()))
-    output.write(open(fname, "wb"))
+    with open(fname, "wb") as fileobj:
+        output.write(fileobj)
 
     with open(fname, "rb") as fileobj:
         filedata = fileobj.read()
